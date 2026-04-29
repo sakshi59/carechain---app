@@ -164,6 +164,7 @@ input, select, textarea { font-family: inherit; }
 .btn:hover::after { opacity: 1; }
 .btn-primary {
   background: linear-gradient(135deg, #0F766E, #0D9488);
+  color: #fff !important;
   color: #fff;
   box-shadow: 0 4px 14px rgba(15,118,110,0.35);
 }
@@ -331,4 +332,30 @@ input, select, textarea { font-family: inherit; }
   .navbar-links a:not(.btn) { display: none; }
   .container, .container-sm { padding: 1.5rem 1rem; }
   .btn-lg { padding: 12px 22px; font-size: 0.9rem; }
+}
+
+/* ── Responsive Navbar ── */
+@media (max-width: 768px) {
+  .desktop-links { display: none !important; }
+  .hamburger-btn { display: flex !important; }
+  .navbar { padding: 0 1.25rem; }
+}
+
+/* ── Responsive Hero ── */
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-right { display: none !important; }
+  .hero-text h1 { font-size: 2.5rem !important; }
+  .feat-grid-2 { grid-template-columns: 1fr !important; }
+  .feat-img { display: none !important; }
+}
+
+/* ── Responsive general ── */
+@media (max-width: 640px) {
+  .container, .container-sm { padding: 1.5rem 1rem; }
+  .page-title { font-size: 1.6rem !important; }
+  .btn-lg { padding: 12px 22px; font-size: 0.9rem; }
+  .card { padding: 1.25rem; }
+  .score-ring { width: 58px; height: 58px; }
+  .score-ring .num { font-size: 0.95rem; }
 }

@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react'
 export default function CursorEffect() {
   const canvasRef = useRef(null)
   const particles = useRef([])
-  const mouse = useRef({ x: 0, y: 0 })
   const animRef = useRef(null)
 
   useEffect(() => {
@@ -18,34 +17,32 @@ export default function CursorEffect() {
     window.addEventListener('resize', resize)
 
     function onMove(e) {
-      mouse.current = { x: e.clientX, y: e.clientY }
-      // spawn 3 particles on move
-      for (let i = 0; i < 3; i++) {
-        particles.current.push({
-          x: e.clientX + (Math.random() - 0.5) * 10,
-          y: e.clientY + (Math.random() - 0.5) * 10,
-          vx: (Math.random() - 0.5) * 1.5,
-          vy: (Math.random() - 0.5) * 1.5 - 1,
-          life: 1,
-          size: Math.random() * 5 + 2,
-          color: Math.random() > 0.5 ? '15,118,110' : '20,184,166',
-        })
-      }
+      // Only 1 subtle particle on move
+      if (Math.random() > 0.4) return
+      particles.current.push({
+        x: e.clientX,
+        y: e.clientY,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8 - 0.5,
+        life: 1,
+        size: Math.random() * 3 + 1,
+        color: '15,118,110',
+      })
     }
 
     function onClick(e) {
-      // big burst on click
-      for (let i = 0; i < 20; i++) {
-        const angle = (Math.PI * 2 * i) / 20
-        const speed = Math.random() * 4 + 2
+      // Small gentle burst on click — only 8 particles
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 * i) / 8
+        const speed = Math.random() * 2 + 1
         particles.current.push({
           x: e.clientX,
           y: e.clientY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          size: Math.random() * 7 + 3,
-          color: i % 3 === 0 ? '245,158,11' : i % 3 === 1 ? '15,118,110' : '20,184,166',
+          size: Math.random() * 4 + 2,
+          color: i % 2 === 0 ? '15,118,110' : '20,184,166',
         })
       }
     }
@@ -59,12 +56,12 @@ export default function CursorEffect() {
       particles.current.forEach(p => {
         p.x += p.vx
         p.y += p.vy
-        p.vy += 0.05
-        p.life -= 0.025
-        p.size *= 0.97
+        p.vy += 0.03
+        p.life -= 0.04
+        p.size *= 0.96
         ctx.beginPath()
         ctx.arc(p.x, p.y, Math.max(0, p.size), 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${p.color},${Math.max(0, p.life)})`
+        ctx.fillStyle = `rgba(${p.color},${Math.max(0, p.life * 0.5)})`
         ctx.fill()
       })
       animRef.current = requestAnimationFrame(animate)
